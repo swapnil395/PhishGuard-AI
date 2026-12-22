@@ -14,6 +14,43 @@ A Node.js/Express phishing-message research prototype using a Rules detector and
 - Browser-local history and CSV export.
 - Evaluation runner for Rules, Groq, Hybrid, and DASF with classification metrics, latency, fallback and uncertainty counts.
 
+## 📸 Application Screenshots
+
+### PhishGuard AI Dashboard
+
+The dashboard provides an overview of locally saved phishing detection research, including scan statistics, risk distribution, analysis methods, and recent activity.
+
+![PhishGuard AI Dashboard](screenshots/dashboard.png)
+
+## 🏗️ System Architecture
+
+PhishGuard AI uses a modular detection workflow combining rule-based analysis and Groq-powered language model classification.
+
+```mermaid
+flowchart TD
+    A[User Email or SMS] --> B[Express.js Backend]
+    B --> C{Selected Detection Mode}
+
+    C -->|Rules| D[Rule-Based Detector]
+    C -->|Groq| E[Groq AI Classifier]
+    C -->|Hybrid| F[Hybrid Detection]
+    C -->|DASF| G[DASF Fusion]
+
+    F --> D
+    F --> E
+    G --> D
+    G --> E
+
+    D --> H[Risk Assessment]
+    E --> H
+    F --> H
+    G --> H
+
+    H --> I[Detection Result]
+    I --> J[Safe / Suspicious / High / Uncertain]
+    J --> K[Review and Local Research History]
+```
+
 ## Windows setup
 1. Extract the ZIP to a folder.
 2. Open PowerShell in that folder.

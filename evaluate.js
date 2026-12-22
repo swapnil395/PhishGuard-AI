@@ -3,7 +3,6 @@
  * PhishGuard AI - Research Evaluation Runner
  *
  * Dataset: data/pilot-dataset.json
- * Schema: { id, message, label }
  * Labels: safe | suspicious | high
  *
  * Synthetic pilot data is for pipeline testing only.
@@ -28,7 +27,6 @@ const datasetPath = path.join(
 );
 
 const classes = ["safe", "suspicious", "high"];
-
 const modes = ["rules", "groq", "hybrid", "dasf"];
 
 const positive = value =>
@@ -58,7 +56,6 @@ function median(values) {
 
 async function requestJson(url, options = {}) {
   const response = await fetch(url, options);
-
   const body = await response.json().catch(() => ({}));
 
   if (!response.ok) {
@@ -80,15 +77,10 @@ async function requestJson(url, options = {}) {
 async function predict(message, mode) {
   return requestJson(`${BASE_URL}/api/analyze`, {
     method: "POST",
-
     headers: {
       "Content-Type": "application/json"
     },
-
-    body: JSON.stringify({
-      message,
-      mode
-    })
+    body: JSON.stringify({ message, mode })
   });
 }
 
@@ -98,9 +90,7 @@ async function predict(message, mode) {
 
 function validateDataset(dataset) {
   if (!Array.isArray(dataset) || dataset.length === 0) {
-    throw new Error(
-      "Dataset must be a non-empty JSON array."
-    );
+    throw new Error("Dataset must be a non-empty JSON array.");
   }
 
   const ids = new Set();
@@ -126,9 +116,7 @@ function validateDataset(dataset) {
 
     if (item.id !== undefined) {
       if (ids.has(String(item.id))) {
-        throw new Error(
-          `Duplicate dataset ID: ${item.id}`
-        );
+        throw new Error(`Duplicate dataset ID: ${item.id}`);
       }
 
       ids.add(String(item.id));
@@ -146,7 +134,7 @@ function classDistribution(dataset) {
 }
 
 // ------------------------------------------
-// METRICS
+// CLASSIFICATION METRICS
 // ------------------------------------------
 
 function calculateMetrics(rows) {
@@ -188,8 +176,7 @@ function calculateMetrics(rows) {
     precision !== null &&
     recall !== null &&
     precision + recall > 0
-      ? 2 * precision * recall /
-        (precision + recall)
+      ? 2 * precision * recall / (precision + recall)
       : null;
 
   const perClass = {};
@@ -198,13 +185,11 @@ function calculateMetrics(rows) {
     const classTP = matrix[label][label];
 
     const classFP = valid.filter(row =>
-      row.actual !== label &&
-      row.prediction === label
+      row.actual !== label && row.prediction === label
     ).length;
 
     const classFN = valid.filter(row =>
-      row.actual === label &&
-      row.prediction !== label
+      row.actual === label && row.prediction !== label
     ).length;
 
     const classPrecision = safeDiv(
@@ -259,20 +244,15 @@ function calculateMetrics(rows) {
       recall,
       f1,
 
-      falsePositiveRate: safeDiv(
-        fp,
-        fp + tn
-      )
+      falsePositiveRate: safeDiv(fp, fp + tn)
     },
 
     perClass,
     confusionMatrix: matrix,
 
     meanLatencyMs: latencies.length
-      ? latencies.reduce(
-          (sum, value) => sum + value,
-          0
-        ) / latencies.length
+      ? latencies.reduce((sum, value) => sum + value, 0) /
+        latencies.length
       : null,
 
     medianLatencyMs: median(latencies)
@@ -284,12 +264,34 @@ function calculateMetrics(rows) {
 // ------------------------------------------
 
 function metrics(rows) {
-  const primaryRows = rows.filter(
-    row => !row.fallbackUsed
+const successfulRows = rows.filter(row =>
+  !row.error && classes.includes(row.prediction)
+);
+
+const failedRows = rows.filter(row =>
+  Boolean(row.error) || !classes.includes(row.prediction)
+);
+
+  const uncertainRows = rows.filter(
+    row => row.decisionStatus === "uncertain"
   );
 
   const fallbackRows = rows.filter(
-    row => row.fallbackUsed
+    row => row.fallbackUsed &&
+      !row.error &&
+      classes.includes(row.prediction)
+  );
+
+  // A DASF abstention is not a definitive prediction,
+  // even though its API response contains risk: "suspicious".
+  const definitiveRows = successfulRows.filter(row =>
+    classes.includes(row.prediction) &&
+    row.decisionStatus !== "uncertain"
+  );
+
+  // Primary metrics exclude fallbacks, abstentions and failures.
+  const primaryRows = definitiveRows.filter(
+    row => !row.fallbackUsed
   );
 
   const statusCounts = {
@@ -310,38 +312,65 @@ function metrics(rows) {
     }
   }
 
+  const attempted = rows.length;
+
   return {
-    attempted: rows.length,
+    attempted,
 
-    validPredictions: rows.filter(row =>
-      classes.includes(row.prediction)
-    ).length,
+    successfulResponses: successfulRows.length,
 
-    failedRequests: rows.filter(row =>
-      !classes.includes(row.prediction)
-    ).length,
+    definitivePredictionCount: definitiveRows.length,
 
     primaryPredictionCount: primaryRows.length,
 
     fallbackCount: fallbackRows.length,
 
-    // Main method performance excludes fallback results.
+    uncertainCount: uncertainRows.length,
+
+    failedRequests: failedRows.length,
+
+    // Primary model/method results only.
     primaryMetrics: calculateMetrics(primaryRows),
 
-    // Includes fallback results where available.
-    allReturnedMetrics: calculateMetrics(rows),
+    // Definitive results including valid fallback predictions.
+    allReturnedMetrics: calculateMetrics(definitiveRows),
+
+    // Fallback performance is reported separately.
+    fallbackMetrics: calculateMetrics(fallbackRows),
+
+    coverage: {
+      primary: safeDiv(primaryRows.length, attempted),
+      includingFallbacks: safeDiv(definitiveRows.length, attempted)
+    },
+
+    abstentionRate: safeDiv(
+      uncertainRows.length,
+      attempted
+    ),
+
+    reviewRate: safeDiv(
+      statusCounts.review,
+      attempted
+    ),
+
+    fallbackRate: safeDiv(
+      fallbackRows.length,
+      attempted
+    ),
+
+    failedRequestRate: safeDiv(
+      failedRows.length,
+      attempted
+    ),
 
     fallbackReasons: fallbackRows.map(row => ({
       id: row.id,
-      reason:
-        row.fallbackReason || "Reason not supplied",
+      reason: row.fallbackReason || "Reason not supplied",
       errorCode: row.fallbackErrorCode || null,
       httpStatus: row.fallbackHttpStatus || null
     })),
 
-    decisionStatusCounts: statusCounts,
-
-    uncertainCount: statusCounts.uncertain
+    decisionStatusCounts: statusCounts
   };
 }
 
@@ -349,16 +378,11 @@ function metrics(rows) {
 // REQUEST PACING
 // ------------------------------------------
 
-// Maintain one timer across Groq, Hybrid and DASF.
-// The spacing is measured between request START times.
-
 let lastGroqRequestStartedAt = 0;
 
 async function waitForGroqSlot() {
   if (lastGroqRequestStartedAt !== 0) {
-    const elapsed =
-      Date.now() - lastGroqRequestStartedAt;
-
+    const elapsed = Date.now() - lastGroqRequestStartedAt;
     const remaining = DELAY_MS - elapsed;
 
     if (remaining > 0) {
@@ -375,9 +399,7 @@ async function waitForGroqSlot() {
 
 async function main() {
   if (!fs.existsSync(datasetPath)) {
-    throw new Error(
-      `Dataset not found: ${datasetPath}`
-    );
+    throw new Error(`Dataset not found: ${datasetPath}`);
   }
 
   const dataset = JSON.parse(
@@ -391,30 +413,23 @@ async function main() {
   );
 
   if (!health.ok) {
-    throw new Error(
-      "PhishGuard server health check failed."
-    );
+    throw new Error("PhishGuard server health check failed.");
   }
 
   if (!health.groqConfigured) {
-    throw new Error(
-      "Groq API is not configured. Check the server .env file."
+    console.log(
+      "\nWARNING: Groq is not configured. " +
+      "Groq requests may fail; Hybrid and DASF may use fallback."
     );
   }
 
   const results = {};
 
-  console.log(
-    "\n========== PHISHGUARD EVALUATION =========="
-  );
-
+  console.log("\n========== PHISHGUARD EVALUATION ==========");
   console.log(`Server: ${BASE_URL}`);
   console.log(`Dataset size: ${dataset.length}`);
   console.log(`Model: ${health.model}`);
-
-  console.log(
-    `Groq request start spacing: ${DELAY_MS} ms`
-  );
+  console.log(`Groq request start spacing: ${DELAY_MS} ms`);
 
   console.log(
     "Class distribution:",
@@ -424,57 +439,42 @@ async function main() {
   for (const mode of modes) {
     const rows = [];
 
-    console.log(
-      `\nRunning ${mode.toUpperCase()}...`
-    );
+    console.log(`\nRunning ${mode.toUpperCase()}...`);
 
     for (const [index, item] of dataset.entries()) {
       const id = item.id ?? `ROW${index + 1}`;
 
       try {
-        // Rules does not call Groq.
-        // Groq, Hybrid and DASF share one pacing timer.
         if (mode !== "rules") {
           await waitForGroqSlot();
         }
 
-        const result = await predict(
-          item.message,
-          mode
-        );
+        const result = await predict(item.message, mode);
 
         rows.push({
           id,
           actual: item.label,
           prediction: result.risk ?? null,
 
-          decisionStatus:
-            result.decisionStatus || "",
+          decisionStatus: result.decisionStatus || "",
 
           elapsedMs: result.elapsedMs ?? null,
 
-          fallbackUsed:
-            Boolean(result.fallbackUsed),
+          fallbackUsed: Boolean(result.fallbackUsed),
 
-          fallbackReason:
-            result.fallbackReason || "",
+          fallbackReason: result.fallbackReason || "",
 
-          fallbackErrorCode:
-            result.fallbackErrorCode || "",
+          fallbackErrorCode: result.fallbackErrorCode || "",
 
-          fallbackHttpStatus:
-            result.fallbackHttpStatus || null,
+          fallbackHttpStatus: result.fallbackHttpStatus || null,
 
           method: result.method || mode,
 
-          componentResults:
-            result.componentResults || null,
+          componentResults: result.componentResults || null,
 
-          disagreement:
-            result.disagreement ?? null,
+          disagreement: result.disagreement ?? null,
 
-          confidence:
-            result.confidence ?? null,
+          confidence: result.confidence ?? null,
 
           error: ""
         });
@@ -500,11 +500,8 @@ async function main() {
           fallbackUsed: false,
           fallbackReason: "",
 
-          fallbackErrorCode:
-            error.code || "",
-
-          fallbackHttpStatus:
-            error.status || null,
+          fallbackErrorCode: error.code || "",
+          fallbackHttpStatus: error.status || null,
 
           method: mode,
 
@@ -512,14 +509,10 @@ async function main() {
           disagreement: null,
           confidence: null,
 
-          error: String(
-            error.message || error
-          )
+          error: String(error.message || error)
         });
 
-        console.log(
-          `\n  ERROR ${id}: ${error.message}`
-        );
+        console.log(`\n  ERROR ${id}: ${error.message}`);
 
         if (error.status === 429) {
           console.log(
@@ -540,20 +533,33 @@ async function main() {
 
     const report = results[mode].metrics;
 
-    const primaryAccuracy =
-      report.primaryMetrics.accuracy;
-
-    const overallAccuracy =
-      report.allReturnedMetrics.accuracy;
+    const primaryAccuracy = report.primaryMetrics.accuracy;
+    const overallAccuracy = report.allReturnedMetrics.accuracy;
 
     console.log(`\n${mode.toUpperCase()} SUMMARY`);
 
     console.log(
-      `Primary predictions: ${report.primaryPredictionCount}`
+      `Primary definitive predictions: ${report.primaryPredictionCount}`
+    );
+
+    console.log(`Uncertain / abstentions: ${report.uncertainCount}`);
+    console.log(`Fallbacks: ${report.fallbackCount}`);
+    console.log(`Failed requests: ${report.failedRequests}`);
+
+    console.log(
+      `Primary coverage: ${
+        report.coverage.primary === null
+          ? "N/A"
+          : (report.coverage.primary * 100).toFixed(2) + "%"
+      }`
     );
 
     console.log(
-      `Fallbacks: ${report.fallbackCount}`
+      `Abstention rate: ${
+        report.abstentionRate === null
+          ? "N/A"
+          : (report.abstentionRate * 100).toFixed(2) + "%"
+      }`
     );
 
     console.log(
@@ -588,8 +594,7 @@ async function main() {
 
     datasetSize: dataset.length,
 
-    classDistribution:
-      classDistribution(dataset),
+    classDistribution: classDistribution(dataset),
 
     delayBetweenGroqRequestStartsMs: DELAY_MS,
 
@@ -600,12 +605,27 @@ async function main() {
     binaryDefinition:
       "suspicious and high are phishing-positive; safe is negative.",
 
-    accuracyDefinitions: {
+    metricDefinitions: {
       primaryMetrics:
-        "Excludes fallback predictions and failed requests.",
+        "Definitive predictions excluding fallback results, uncertain abstentions and failed requests.",
 
       allReturnedMetrics:
-        "Includes valid fallback predictions but excludes failed requests."
+        "Definitive predictions including valid fallback results; excludes uncertain abstentions and failed requests.",
+
+      coverage:
+        "Definitive predictions divided by all attempted requests. Primary coverage excludes fallback predictions.",
+
+      abstentionRate:
+        "Uncertain DASF responses divided by all attempted requests.",
+
+      reviewRate:
+        "DASF review responses divided by all attempted requests.",
+
+      fallbackRate:
+        "Valid fallback predictions divided by all attempted requests.",
+
+      failedRequestRate:
+        "Failed or invalid prediction requests divided by all attempted requests."
     },
 
     results
@@ -621,20 +641,11 @@ async function main() {
     JSON.stringify(output, null, 2)
   );
 
-  console.log(
-    "\n========== EVALUATION COMPLETE =========="
-  );
-
-  console.log(
-    `Saved results: ${outputPath}`
-  );
+  console.log("\n========== EVALUATION COMPLETE ==========");
+  console.log(`Saved results: ${outputPath}`);
 }
 
 main().catch(error => {
-  console.error(
-    "\nEvaluation stopped:",
-    error.message
-  );
-
+  console.error("\nEvaluation stopped:", error.message);
   process.exitCode = 1;
 });

@@ -644,12 +644,14 @@ app.post("/api/analyze", async (req, res) => {
       }
     );
 
+
     if (mode === "hybrid" || mode === "dasf") {
       const fallback = analyzeRules(message);
 
       return res.json({
         ...fallback,
 
+        // Clearly identify that AI analysis was unavailable.
         method:
           mode === "dasf"
             ? "dasf-fallback"
@@ -658,7 +660,28 @@ app.post("/api/analyze", async (req, res) => {
         decisionStatus: "fallback",
         fallbackUsed: true,
 
-        // Avoid returning raw provider error text to the browser.
+        // Preserve the original rule-based classification for diagnostics.
+        fallbackRisk: fallback.risk,
+
+        // Do not present a rule-only safe result as confirmed safe.
+        risk:
+          fallback.risk === "safe"
+            ? "suspicious"
+            : fallback.risk,
+
+        reasons: [
+          "AI analysis was unavailable. This is a rule-based fallback, not an AI classification.",
+          ...fallback.reasons
+        ],
+
+        advice: [
+          "Do not treat this fallback as confirmation that the message is safe.",
+          ...fallback.advice
+        ],
+
+        fallbackWarning:
+          "AI analysis failed. Verify the message independently.",
+
         fallbackReason: err.code || "GROQ_ANALYSIS_FAILED",
         fallbackErrorCode: err.code || "UNKNOWN_ERROR",
         fallbackHttpStatus: status,
@@ -667,6 +690,7 @@ app.post("/api/analyze", async (req, res) => {
         elapsedMs: Date.now() - started
       });
     }
+
 
     return res.status(status).json({
       error: "AI analysis could not be completed. Please try again.",

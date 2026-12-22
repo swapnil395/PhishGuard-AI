@@ -5,9 +5,10 @@
   "description": "PhishGuard research prototype with Rules, Groq AI, Hybrid and DASF selective fusion.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "evaluate": "node evaluate.js"
-  },
+  "start": "node server.js",
+  "evaluate": "node evaluate.js",
+  "evaluate:research": "node evaluate-research.js"
+},
   "dependencies": {
     "dotenv": "^16.4.7",
     "express": "^4.21.2"

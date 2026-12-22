@@ -57,8 +57,12 @@ function validateDataset(items) {
   return data;
 }
 function f1(tp,fp,fn) { return ratio(2*tp, 2*tp+fp+fn); }
-function classificationMetrics(rows) {
-  const valid = rows.filter(r => isLabel(r.actual) && isLabel(r.prediction));
+function classificationMetrics(rows, includeUncertain = false) {
+  const valid = rows.filter(r =>
+    isLabel(r.actual) &&
+    isLabel(r.prediction) &&
+    (includeUncertain || r.decisionStatus !== "uncertain")
+  );
   const matrix = Object.fromEntries(CLASSES.map(a => [a,Object.fromEntries(CLASSES.map(p => [p,0]))]));
   let TP=0, FP=0, TN=0, FN=0, correct=0;
   for (const r of valid) {
@@ -94,43 +98,97 @@ function latencyMetrics(rows, field) {
     p95:xs.length ? xs[Math.ceil(.95*xs.length)-1] : null };
 }
 function summarize(rows, total) {
-  const valid = rows.filter(r=>isLabel(r.prediction));
-  const primary = valid.filter(r=>!r.fallbackUsed);
-  const fallback = valid.filter(r=>r.fallbackUsed);
-  const definitive = primary.filter(r=>r.decisionStatus !== "uncertain");
-  const agreementOnly = primary.filter(r=>r.decisionStatus === "agreement");
-  const statuses = {agreement:0,review:0,uncertain:0,fallback:0,other:0};
+  const primary = rows.filter(
+    r => !r.fallbackUsed && isLabel(r.prediction)
+  );
+
+  const fallback = rows
+    .filter(r => r.fallbackUsed && isLabel(r.fallbackRisk))
+    .map(r => ({ ...r, prediction: r.fallbackRisk }));
+
+  const returned = rows.filter(
+    r => isLabel(r.displayedRisk)
+  );
+
+  const definitive = primary.filter(
+    r => r.decisionStatus !== "uncertain"
+  );
+
+  const agreementOnly = primary.filter(
+    r => r.decisionStatus === "agreement"
+  );
+
+  const statuses = {
+    agreement: 0,
+    review: 0,
+    uncertain: 0,
+    fallback: 0,
+    other: 0
+  };
+
   for (const row of rows) {
     const s = row.decisionStatus;
-    statuses[Object.hasOwn(statuses,s) ? s : "other"]++;
+    statuses[Object.hasOwn(statuses, s) ? s : "other"]++;
   }
+
   const primaryMetrics = classificationMetrics(primary);
   const selectiveMetrics = classificationMetrics(definitive);
+
+  const primaryDisplayLabelMetrics =
+    classificationMetrics(primary, true);
+
   return {
-    planned:total, attempted:rows.length, notAttempted:total-rows.length,
-    validPredictions:valid.length, failedRequests:rows.length-valid.length,
-    primaryPredictionCount:primary.length, fallbackCount:fallback.length,
-    primaryReturnRate:ratio(primary.length,rows.length),
-    // Primary display-label metrics preserve comparability with the old pilot.
-    primaryMetrics, allReturnedMetrics:classificationMetrics(valid),
-    fallbackOnlyMetrics:classificationMetrics(fallback),
-    decisionStatusCounts:statuses,
-    selective:{
-      definitiveCount:definitive.length, uncertainCount:statuses.uncertain,
-      coverageOfAttempts:ratio(definitive.length, rows.length),
-      coverageOfPrimary:ratio(definitive.length,primary.length),
-      selectiveRisk:selectiveMetrics.accuracy === null ? null : 1-selectiveMetrics.accuracy,
-      metrics:selectiveMetrics,
-      agreementOnlyMetrics:classificationMetrics(agreementOnly)
+    planned: total,
+    attempted: rows.length,
+    notAttempted: total - rows.length,
+
+    validPredictions: returned.length,
+    failedRequests: rows.length - returned.length,
+
+    primaryPredictionCount: primary.length,
+    fallbackCount: fallback.length,
+
+    primaryReturnRate: ratio(primary.length, rows.length),
+
+    primaryMetrics,
+    allReturnedMetrics: primaryMetrics,
+
+    primaryDisplayLabelMetrics,
+    allReturnedDisplayLabelMetrics: primaryDisplayLabelMetrics,
+
+    fallbackOnlyMetrics: classificationMetrics(fallback),
+
+    decisionStatusCounts: statuses,
+
+    selective: {
+      definitiveCount: definitive.length,
+      uncertainCount: statuses.uncertain,
+      coverageOfAttempts: ratio(definitive.length, rows.length),
+      coverageOfPrimary: ratio(definitive.length, primary.length),
+      selectiveRisk:
+        selectiveMetrics.accuracy === null
+          ? null
+          : 1 - selectiveMetrics.accuracy,
+      metrics: selectiveMetrics,
+      agreementOnlyMetrics: classificationMetrics(agreementOnly)
     },
-    latency:{
-      primaryServerMs:latencyMetrics(primary,"elapsedMs"),
-      returnedServerMs:latencyMetrics(valid,"elapsedMs"),
-      allAttemptClientMs:latencyMetrics(rows,"clientElapsedMs")
+
+    latency: {
+      primaryServerMs: latencyMetrics(primary, "elapsedMs"),
+      returnedServerMs: latencyMetrics(returned, "elapsedMs"),
+      allAttemptClientMs: latencyMetrics(rows, "clientElapsedMs")
     },
-    failures:rows.filter(r=>r.error || r.fallbackUsed).map(r=>({id:r.id,
-      fallbackUsed:r.fallbackUsed,code:r.errorCode,httpStatus:r.httpStatus,retryAfter:r.retryAfter,
-      reason:r.error || r.fallbackReason}))
+
+    failures: rows
+      .filter(r => r.error || r.fallbackUsed)
+      .map(r => ({
+        id: r.id,
+        fallbackUsed: r.fallbackUsed,
+        code: r.errorCode,
+        httpStatus: r.httpStatus,
+        retryAfter: r.retryAfter,
+        reason: r.error || r.fallbackReason
+      }))
   };
 }
 function retryAfterMs(value, now=Date.now()) {
@@ -202,17 +260,20 @@ async function main() {
       osRelease:os.release()},
     plannedRuns:runs,delayBetweenGroqRequestStartsMs:delay,
     definitions:{
-      primary:"Valid display labels only, no fallback; uncertain DASF display labels included.",
-      allReturned:"Valid display labels only, including marked fallbacks.",
-      selective:"Valid non-fallback decisions excluding DASF uncertain status; review labels remain included.",
-      macro:"Fixed three-class mean, undefined class contribution treated as zero; null if no valid rows.",
-      binary:"Suspicious/high = positive triage, safe = negative; not proof of confirmed phishing.",
-      p95:"Nearest-rank percentile. Server latency excludes runner pacing. Client latency excludes runner pacing.",
-      repetitions:"Each mode invokes the API independently; repeated outputs are not independent messages. Do not pool as independent samples.",
-      rateLimit:"No retry on same row. Retry-After delays later Groq-dependent requests; absent/invalid header uses 60 seconds.",
-      limitation:"Synthetic or convenience data is not representative real-world evidence."
-    },runs:[]
-  };
+  primary:"Valid non-fallback classifications excluding DASF uncertain decisions; review decisions remain included.",
+  primaryDisplayLabels:"Valid non-fallback display labels, including DASF uncertain placeholder labels.",
+  allReturned:"Valid classifications excluding DASF uncertain decisions, including marked fallbacks.",
+  allReturnedDisplayLabels:"Valid display labels including uncertain placeholders and marked fallbacks.",
+  selective:"Valid non-fallback decisions excluding DASF uncertain status; review labels remain included.",
+  macro:"Fixed three-class mean, undefined class contribution treated as zero; null if no valid rows.",
+  binary:"Suspicious/high = positive triage, safe = negative; not proof of confirmed phishing.",
+  p95:"Nearest-rank percentile. Server latency excludes runner pacing. Client latency excludes runner pacing.",
+  repetitions:"Each mode invokes the API independently; repeated outputs are not independent messages. Do not pool as independent samples.",
+  rateLimit:"No retry on same row. Retry-After delays later Groq-dependent requests; absent/invalid header uses 60 seconds.",
+   limitation:"Synthetic or convenience data is not representative real-world evidence."
+  },
+  runs: []
+};
   let lastStart=-Infinity, cooldownUntil=0, stopReason=null;
   function save(){ safeWrite(outfile,output); }
   async function slot(){
@@ -240,20 +301,47 @@ async function main() {
         for(const item of data){
           if(mode!=="rules") await slot();
           const start=performance.now();
-          const row={id:item.id,actual:item.label,prediction:null,method:mode,requestStartedAt:new Date().toISOString(),
-            fallbackUsed:false,decisionStatus:"",elapsedMs:null,clientElapsedMs:null,
-            componentResults:null,disagreement:null,confidence:null,fallbackReason:"",
-            error:"",errorCode:null,httpStatus:null,retryAfter:null};
+          const row={
+  id:item.id,
+  actual:item.label,
+  prediction:null,
+  displayedRisk:null,
+  fallbackRisk:null,
+  method:mode,
+  requestStartedAt:new Date().toISOString(),
+  fallbackUsed:false,
+  decisionStatus:"",
+  elapsedMs:null,
+  clientElapsedMs:null,
+  componentResults:null,
+  disagreement:null,
+  confidence:null,
+  fallbackReason:"",
+  error:"",
+  errorCode:null,
+  httpStatus:null,
+  retryAfter:null
+};
           try{
             const r=await requestJson(base,"/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:item.message,mode})});
             rateLimit(r.fallbackHttpStatus,r.retryAfter);
             checkResponse(r,mode);
-            Object.assign(row,{prediction:r.risk,method:r.method,fallbackUsed:r.fallbackUsed,
-              decisionStatus:r.decisionStatus || "",elapsedMs:r.elapsedMs ?? null,
-              componentResults:r.componentResults ?? null,disagreement:r.disagreement ?? null,
-              confidence:r.confidence ?? null,fallbackReason:r.fallbackReason || "",
-              errorCode:r.fallbackErrorCode ?? null,httpStatus:r.fallbackHttpStatus ?? null,
-              retryAfter:r.retryAfter ?? null});
+Object.assign(row,{
+  prediction:r.fallbackUsed ? null : r.risk,
+  displayedRisk:r.risk,
+  fallbackRisk:r.fallbackUsed ? (r.fallbackRisk ?? null) : null,
+  method:r.method,
+  fallbackUsed:r.fallbackUsed,
+  decisionStatus:r.decisionStatus || "",
+  elapsedMs:r.elapsedMs ?? null,
+  componentResults:r.componentResults ?? null,
+  disagreement:r.disagreement ?? null,
+  confidence:r.fallbackUsed ? null : (r.confidence ?? null),
+  fallbackReason:r.fallbackReason || "",
+  errorCode:r.fallbackErrorCode ?? null,
+  httpStatus:r.fallbackHttpStatus ?? null,
+  retryAfter:r.retryAfter ?? null
+});
           }catch(e){
             row.error=String(e.message || e);row.errorCode=e.code ?? e.name ?? null;
             row.httpStatus=e.status ?? null;row.retryAfter=e.retryAfter ?? null;
