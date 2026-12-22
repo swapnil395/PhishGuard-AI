@@ -79,6 +79,100 @@ DASF responses include `decisionStatus`, `disagreement`, `componentResults`, `ri
 
 *Note: This is an actual functional test response, not a model accuracy or performance benchmark.*
 
+### Hybrid API Testing
+
+**Endpoint:** `POST /api/analyze`
+
+**Request:**
+
+```json
+{
+  "message": "Your bank account has been suspended. Click this link immediately to restore access.",
+  "mode": "hybrid"
+}
+```
+
+**Actual Response:**
+
+```json
+{
+  "risk": "high",
+  "confidence": null,
+  "score": null,
+  "method": "hybrid",
+  "fallbackUsed": false,
+  "componentResults": {
+    "rules": "safe",
+    "groq": "high"
+  },
+  "elapsedMs": 811
+}
+```
+
+**Result:** The Rules detector returned `safe`, while Groq returned `high`. The Hybrid method selected the higher risk classification.
+
+*Note: This is a functional API test, not a model accuracy benchmark.*
+
+### Rules-Based API Testing
+
+**Endpoint:** `POST /api/analyze`
+
+**Request:**
+
+```json
+{
+  "message": "Your bank account has been suspended. Click this link immediately to restore access.",
+  "mode": "rules"
+}
+```
+
+**Actual Response:**
+
+```json
+{
+  "risk": "safe",
+  "confidence": null,
+  "score": 20,
+  "method": "rules",
+  "fallbackUsed": false,
+  "elapsedMs": 0
+}
+```
+
+**Result:** The Rules detector assigned a score of 20 and returned a safe classification. It identified urgent language as a warning sign, but the final risk remained safe.
+
+*Note: This is a functional test, not evidence of detection accuracy.*
+
+### Groq AI API Testing
+
+**Endpoint:** `POST /api/analyze`
+
+**Request:**
+
+```json
+{
+  "message": "Your bank account has been suspended. Click this link immediately to restore access.",
+  "mode": "groq"
+}
+```
+
+**Actual Response:**
+
+```json
+{
+  "risk": "high",
+  "confidence": 90,
+  "score": null,
+  "method": "groq",
+  "fallbackUsed": false,
+  "elapsedMs": 713
+}
+```
+
+**Result:** Groq classified the message as high risk, identifying urgency, a link request, and missing sender information as warning signs.
+
+*Note: Confidence is model-reported and is not a calibrated probability. This is a functional test, not an accuracy benchmark.*
+
 
 ## Evaluation dataset
 Create `data/pilot-dataset.json` as an array of independently labelled records:
