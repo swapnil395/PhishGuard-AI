@@ -43,6 +43,43 @@ Rules mode works without an API key. Groq, Hybrid, and DASF require a valid Groq
 
 DASF responses include `decisionStatus`, `disagreement`, `componentResults`, `risk`, `reasons`, and `fallbackUsed`.
 
+### DASF API Testing
+
+**Endpoint:** `POST /api/analyze`
+
+**Request:**
+
+```json
+{
+  "message": "Your bank account has been suspended. Click this link immediately to restore access.",
+  "mode": "dasf"
+}
+```
+
+**Actual Response:**
+
+```json
+{
+  "risk": "suspicious",
+  "confidence": null,
+  "score": 20,
+  "method": "dasf",
+  "decisionStatus": "uncertain",
+  "disagreement": 2,
+  "componentResults": {
+    "rules": "safe",
+    "groq": "high"
+  },
+  "fallbackUsed": false,
+  "elapsedMs": 949
+}
+```
+
+**Result:** Rules and Groq produced different classifications. DASF detected severe disagreement and abstained from making a definitive classification.
+
+*Note: This is an actual functional test response, not a model accuracy or performance benchmark.*
+
+
 ## Evaluation dataset
 Create `data/pilot-dataset.json` as an array of independently labelled records:
 
