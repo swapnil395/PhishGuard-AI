@@ -1,0 +1,15 @@
+{
+  "name": "phishguard-research",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PhishGuard research prototype with Rules, Groq AI, Hybrid and DASF selective fusion.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "evaluate": "node evaluate.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

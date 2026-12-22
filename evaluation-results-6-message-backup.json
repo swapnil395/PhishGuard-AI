@@ -1,0 +1,945 @@
+{
+  "generatedAt": "2026-12-21T05:20:01.371Z",
+  "server": "http://localhost:3000",
+  "model": "openai/gpt-oss-20b",
+  "datasetFile": "data/pilot-dataset.json",
+  "datasetSize": 6,
+  "classDistribution": {
+    "safe": 2,
+    "suspicious": 2,
+    "high": 2
+  },
+  "delayBetweenGroqRequestStartsMs": 7000,
+  "warning": "Results describe only this supplied dataset. Synthetic or convenience samples are not representative real-world evidence.",
+  "binaryDefinition": "suspicious and high are phishing-positive; safe is negative.",
+  "accuracyDefinitions": {
+    "primaryMetrics": "Excludes fallback predictions and failed requests.",
+    "allReturnedMetrics": "Includes valid fallback predictions but excludes failed requests."
+  },
+  "results": {
+    "rules": {
+      "metrics": {
+        "attempted": 6,
+        "validPredictions": 6,
+        "failedRequests": 0,
+        "primaryPredictionCount": 6,
+        "fallbackCount": 0,
+        "primaryMetrics": {
+          "count": 6,
+          "accuracy": 0.6666666666666666,
+          "binary": {
+            "TP": 3,
+            "FP": 0,
+            "TN": 2,
+            "FN": 1,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "support": 2
+            },
+            "high": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 1,
+              "suspicious": 1,
+              "high": 0
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            }
+          },
+          "meanLatencyMs": 0.3333333333333333,
+          "medianLatencyMs": 0
+        },
+        "allReturnedMetrics": {
+          "count": 6,
+          "accuracy": 0.6666666666666666,
+          "binary": {
+            "TP": 3,
+            "FP": 0,
+            "TN": 2,
+            "FN": 1,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "support": 2
+            },
+            "high": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 1,
+              "suspicious": 1,
+              "high": 0
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            }
+          },
+          "meanLatencyMs": 0.3333333333333333,
+          "medianLatencyMs": 0
+        },
+        "fallbackReasons": [],
+        "decisionStatusCounts": {
+          "agreement": 0,
+          "review": 0,
+          "uncertain": 0,
+          "fallback": 0,
+          "other": 6
+        },
+        "uncertainCount": 0
+      },
+      "predictions": [
+        {
+          "id": "MSG001",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 1,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "rules",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG002",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 0,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "rules",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG003",
+          "actual": "suspicious",
+          "prediction": "suspicious",
+          "decisionStatus": "",
+          "elapsedMs": 0,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "rules",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG004",
+          "actual": "suspicious",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 1,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "rules",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG005",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 0,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "rules",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG006",
+          "actual": "high",
+          "prediction": "suspicious",
+          "decisionStatus": "",
+          "elapsedMs": 0,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "rules",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        }
+      ]
+    },
+    "groq": {
+      "metrics": {
+        "attempted": 6,
+        "validPredictions": 6,
+        "failedRequests": 0,
+        "primaryPredictionCount": 6,
+        "fallbackCount": 0,
+        "primaryMetrics": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "binary": {
+            "TP": 4,
+            "FP": 0,
+            "TN": 2,
+            "FN": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 0,
+              "high": 2
+            }
+          },
+          "meanLatencyMs": 717,
+          "medianLatencyMs": 712
+        },
+        "allReturnedMetrics": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "binary": {
+            "TP": 4,
+            "FP": 0,
+            "TN": 2,
+            "FN": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 0,
+              "high": 2
+            }
+          },
+          "meanLatencyMs": 717,
+          "medianLatencyMs": 712
+        },
+        "fallbackReasons": [],
+        "decisionStatusCounts": {
+          "agreement": 0,
+          "review": 0,
+          "uncertain": 0,
+          "fallback": 0,
+          "other": 6
+        },
+        "uncertainCount": 0
+      },
+      "predictions": [
+        {
+          "id": "MSG001",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 732,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "groq",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": 90,
+          "error": ""
+        },
+        {
+          "id": "MSG002",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 580,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "groq",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": 90,
+          "error": ""
+        },
+        {
+          "id": "MSG003",
+          "actual": "suspicious",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 683,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "groq",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": 90,
+          "error": ""
+        },
+        {
+          "id": "MSG004",
+          "actual": "suspicious",
+          "prediction": "suspicious",
+          "decisionStatus": "",
+          "elapsedMs": 883,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "groq",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": 70,
+          "error": ""
+        },
+        {
+          "id": "MSG005",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 706,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "groq",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": 90,
+          "error": ""
+        },
+        {
+          "id": "MSG006",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 718,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "groq",
+          "componentResults": null,
+          "disagreement": null,
+          "confidence": 95,
+          "error": ""
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "attempted": 6,
+        "validPredictions": 6,
+        "failedRequests": 0,
+        "primaryPredictionCount": 6,
+        "fallbackCount": 0,
+        "primaryMetrics": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "binary": {
+            "TP": 4,
+            "FP": 0,
+            "TN": 2,
+            "FN": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 0,
+              "high": 2
+            }
+          },
+          "meanLatencyMs": 839.8333333333334,
+          "medianLatencyMs": 689.5
+        },
+        "allReturnedMetrics": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "binary": {
+            "TP": 4,
+            "FP": 0,
+            "TN": 2,
+            "FN": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 0,
+              "high": 2
+            }
+          },
+          "meanLatencyMs": 839.8333333333334,
+          "medianLatencyMs": 689.5
+        },
+        "fallbackReasons": [],
+        "decisionStatusCounts": {
+          "agreement": 0,
+          "review": 0,
+          "uncertain": 0,
+          "fallback": 0,
+          "other": 6
+        },
+        "uncertainCount": 0
+      },
+      "predictions": [
+        {
+          "id": "MSG001",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 512,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "hybrid",
+          "componentResults": {
+            "rules": "safe",
+            "groq": "safe"
+          },
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG002",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "",
+          "elapsedMs": 795,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "hybrid",
+          "componentResults": {
+            "rules": "safe",
+            "groq": "safe"
+          },
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG003",
+          "actual": "suspicious",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 1857,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "hybrid",
+          "componentResults": {
+            "rules": "suspicious",
+            "groq": "high"
+          },
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG004",
+          "actual": "suspicious",
+          "prediction": "suspicious",
+          "decisionStatus": "",
+          "elapsedMs": 700,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "hybrid",
+          "componentResults": {
+            "rules": "safe",
+            "groq": "suspicious"
+          },
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG005",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 496,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "hybrid",
+          "componentResults": {
+            "rules": "high",
+            "groq": "high"
+          },
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG006",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "",
+          "elapsedMs": 679,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "hybrid",
+          "componentResults": {
+            "rules": "suspicious",
+            "groq": "high"
+          },
+          "disagreement": null,
+          "confidence": null,
+          "error": ""
+        }
+      ]
+    },
+    "dasf": {
+      "metrics": {
+        "attempted": 6,
+        "validPredictions": 6,
+        "failedRequests": 0,
+        "primaryPredictionCount": 6,
+        "fallbackCount": 0,
+        "primaryMetrics": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "binary": {
+            "TP": 4,
+            "FP": 0,
+            "TN": 2,
+            "FN": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 0,
+              "high": 2
+            }
+          },
+          "meanLatencyMs": 694.3333333333334,
+          "medianLatencyMs": 674.5
+        },
+        "allReturnedMetrics": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "binary": {
+            "TP": 4,
+            "FP": 0,
+            "TN": 2,
+            "FN": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "falsePositiveRate": 0
+          },
+          "perClass": {
+            "safe": {
+              "precision": 1,
+              "recall": 1,
+              "f1": 1,
+              "support": 2
+            },
+            "suspicious": {
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "support": 2
+            },
+            "high": {
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8,
+              "support": 2
+            }
+          },
+          "confusionMatrix": {
+            "safe": {
+              "safe": 2,
+              "suspicious": 0,
+              "high": 0
+            },
+            "suspicious": {
+              "safe": 0,
+              "suspicious": 1,
+              "high": 1
+            },
+            "high": {
+              "safe": 0,
+              "suspicious": 0,
+              "high": 2
+            }
+          },
+          "meanLatencyMs": 694.3333333333334,
+          "medianLatencyMs": 674.5
+        },
+        "fallbackReasons": [],
+        "decisionStatusCounts": {
+          "agreement": 3,
+          "review": 3,
+          "uncertain": 0,
+          "fallback": 0,
+          "other": 0
+        },
+        "uncertainCount": 0
+      },
+      "predictions": [
+        {
+          "id": "MSG001",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "agreement",
+          "elapsedMs": 598,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "dasf",
+          "componentResults": {
+            "rules": "safe",
+            "groq": "safe"
+          },
+          "disagreement": 0,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG002",
+          "actual": "safe",
+          "prediction": "safe",
+          "decisionStatus": "agreement",
+          "elapsedMs": 936,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "dasf",
+          "componentResults": {
+            "rules": "safe",
+            "groq": "safe"
+          },
+          "disagreement": 0,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG003",
+          "actual": "suspicious",
+          "prediction": "high",
+          "decisionStatus": "review",
+          "elapsedMs": 668,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "dasf",
+          "componentResults": {
+            "rules": "suspicious",
+            "groq": "high"
+          },
+          "disagreement": 1,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG004",
+          "actual": "suspicious",
+          "prediction": "suspicious",
+          "decisionStatus": "review",
+          "elapsedMs": 786,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "dasf",
+          "componentResults": {
+            "rules": "safe",
+            "groq": "suspicious"
+          },
+          "disagreement": 1,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG005",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "agreement",
+          "elapsedMs": 497,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "dasf",
+          "componentResults": {
+            "rules": "high",
+            "groq": "high"
+          },
+          "disagreement": 0,
+          "confidence": null,
+          "error": ""
+        },
+        {
+          "id": "MSG006",
+          "actual": "high",
+          "prediction": "high",
+          "decisionStatus": "review",
+          "elapsedMs": 681,
+          "fallbackUsed": false,
+          "fallbackReason": "",
+          "fallbackErrorCode": "",
+          "fallbackHttpStatus": null,
+          "method": "dasf",
+          "componentResults": {
+            "rules": "suspicious",
+            "groq": "high"
+          },
+          "disagreement": 1,
+          "confidence": null,
+          "error": ""
+        }
+      ]
+    }
+  }
+}

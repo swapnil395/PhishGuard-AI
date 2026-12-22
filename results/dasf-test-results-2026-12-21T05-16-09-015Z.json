@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-12-21T05:16:09.004Z",
+  "sourceFile": "server.js",
+  "sourceSha256": "a6c54f5718ebaed0a7abdc04c4395bec58f3560ebaa58e6f6dbd534567b33f72",
+  "testType": "Offline route contract with simulated Groq responses; no live API, no HTTP transport.",
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Rules probe: safe",
+      "group": "rules",
+      "passed": true
+    },
+    {
+      "name": "Rules probe: suspicious",
+      "group": "rules",
+      "passed": true
+    },
+    {
+      "name": "Rules probe: high",
+      "group": "rules",
+      "passed": true
+    },
+    {
+      "name": "hybrid safe + safe",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid safe + suspicious",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid safe + high",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid suspicious + safe",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid suspicious + suspicious",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid suspicious + high",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid high + safe",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid high + suspicious",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "hybrid high + high",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf safe + safe",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf safe + suspicious",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf safe + high",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf suspicious + safe",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf suspicious + suspicious",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf suspicious + high",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf high + safe",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf high + suspicious",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "dasf high + high",
+      "group": "fusion",
+      "passed": true
+    },
+    {
+      "name": "missing key: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "missing key: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "missing key: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "unauthorized: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "unauthorized: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "unauthorized: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "rate limit: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "rate limit: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "rate limit: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "provider unavailable: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "provider unavailable: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "provider unavailable: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "timeout: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "timeout: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "timeout: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "network failure: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "network failure: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "network failure: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "invalid JSON: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "invalid JSON: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "invalid JSON: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "missing advice: groq",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "missing advice: hybrid",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "missing advice: dasf",
+      "group": "fallback",
+      "passed": true
+    },
+    {
+      "name": "Rules works without API configuration",
+      "group": "rules",
+      "passed": true
+    },
+    {
+      "name": "Reject invalid confidence: null",
+      "group": "strict-schema",
+      "passed": true
+    },
+    {
+      "name": "Reject invalid confidence: numeric string",
+      "group": "strict-schema",
+      "passed": true
+    },
+    {
+      "name": "Reject invalid confidence: fraction",
+      "group": "strict-schema",
+      "passed": true
+    },
+    {
+      "name": "Reject invalid confidence: negative",
+      "group": "strict-schema",
+      "passed": true
+    },
+    {
+      "name": "Reject invalid confidence: over 100",
+      "group": "strict-schema",
+      "passed": true
+    },
+    {
+      "name": "Reject JSON null as schema error",
+      "group": "strict-schema",
+      "passed": true
+    }
+  ]
+}

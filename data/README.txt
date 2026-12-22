@@ -1,0 +1,1 @@
+Place your verified labelled pilot-dataset.json here. Expected array fields: id, message, label (safe|suspicious|high). No dataset was included with the upload; no labels or results have been fabricated.

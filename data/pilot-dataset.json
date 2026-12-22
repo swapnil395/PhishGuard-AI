@@ -1,0 +1,184 @@
+
+[
+  {
+    "id": "MSG001",
+    "message": "Hello Swapnil, your appointment is confirmed for tomorrow at 10 AM. Thank you.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG002",
+    "message": "Your electricity bill payment of Rs. 850 was received successfully. Thank you for using our service.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG003",
+    "message": "Congratulations! You have won a free gift voucher. Click here to claim your reward: https://example.com",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG004",
+    "message": "Your parcel delivery is on hold. Please check the delivery details using this link: https://example.com",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG005",
+    "message": "URGENT! Your bank account will be blocked immediately. Verify your password and enter your OTP now: https://example.xyz",
+    "label": "high"
+  },
+  {
+    "id": "MSG006",
+    "message": "Your account has been suspended due to suspicious activity. Share your banking credentials immediately to restore access: https://example.xyz",
+    "label": "high"
+  },
+  {
+    "id": "MSG007",
+    "message": "Your university examination timetable has been published. Please check the student portal for details.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG008",
+    "message": "Your electricity bill payment of Rs. 1240 has been received successfully. Thank you.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG009",
+    "message": "Your train ticket booking is confirmed. Your journey details are available in your booking account.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG010",
+    "message": "Your salary has been credited to your registered bank account.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG011",
+    "message": "Reminder: Your dentist appointment is scheduled for Monday at 11 AM.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG012",
+    "message": "Your monthly mobile recharge was successful. Thank you for choosing our service.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG013",
+    "message": "Your library book return date is tomorrow. Please return the book before closing time.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG014",
+    "message": "Your online order has been shipped. You can track its progress using your order history.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG015",
+    "message": "Your internet service payment has been received. Your connection remains active.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG016",
+    "message": "The college placement orientation will take place in the seminar hall at 2 PM.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG017",
+    "message": "Your insurance premium receipt is available in your customer account.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG018",
+    "message": "Your food delivery has been completed. We hope you enjoyed your meal.",
+    "label": "safe"
+  },
+  {
+    "id": "MSG019",
+    "message": "You have been selected for an exclusive reward. Visit this unfamiliar website to check your eligibility.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG020",
+    "message": "A delivery attempt was unsuccessful. Check the unexpected tracking notification to see what happens next.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG021",
+    "message": "Your subscription may expire soon. Review the renewal information sent from an unfamiliar address.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG022",
+    "message": "Congratulations! You have been shortlisted for a prize draw you do not remember entering.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG023",
+    "message": "We noticed an unusual login attempt. Please review the notification and verify whether it was you.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG024",
+    "message": "Your parcel is awaiting confirmation. Open the provided tracking page to review the delivery information.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG025",
+    "message": "You are eligible for a special cashback offer. Check the details through this unfamiliar promotional link.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG026",
+    "message": "A document has been shared with you by an unknown sender. Open the attachment to see its contents.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG027",
+    "message": "Your account may require an update. Visit the website mentioned in this unexpected notification.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG028",
+    "message": "You have received a payment notification from an unfamiliar contact. Review the transaction details.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG029",
+    "message": "A job opportunity promises unusually high earnings without an interview. Contact the sender for immediate selection.",
+    "label": "suspicious"
+  },
+  {
+    "id": "MSG030",
+    "message": "Your bank account will be permanently blocked today unless you immediately share your OTP and password through this message link.",
+    "label": "high"
+  },
+  {
+    "id": "MSG031",
+    "message": "This is your final warning. Send your banking PIN and card details immediately to prevent account closure.",
+    "label": "high"
+  },
+  {
+    "id": "MSG032",
+    "message": "Your payment account has been suspended. Enter your complete login credentials and OTP on this page to restore access.",
+    "label": "high"
+  },
+  {
+    "id": "MSG033",
+    "message": "A caller claiming to be from your bank asks you to disclose your OTP to reverse an unauthorised transaction.",
+    "label": "high"
+  },
+  {
+    "id": "MSG034",
+    "message": "Your tax refund is ready. Provide your internet banking password and card verification details to receive the money.",
+    "label": "high"
+  },
+  {
+    "id": "MSG035",
+    "message": "Your account will be deleted within one hour. Verify your password and security code using this unverified login page.",
+    "label": "high"
+  },
+  {
+    "id": "MSG036",
+    "message": "You must transfer money immediately to this personal account to avoid legal action over an alleged unpaid fine.",
+    "label": "high"
+  }
+]
+
